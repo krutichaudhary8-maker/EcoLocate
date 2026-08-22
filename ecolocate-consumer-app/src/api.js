@@ -1,6 +1,6 @@
 // Adjust this if your backend runs on a different port.
 // Same backend the Provider Web App and Admin Panel already use.
-export const API_BASE = 'http://localhost:5000/api';
+export const API_BASE = 'https://ecolocate-backend.onrender.com/api';
 
 export async function fetchApprovedFacilities() {
   const res = await fetch(`${API_BASE}/facilities`);
