@@ -1,0 +1,11 @@
+{
+  "name": "ecolocate-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently -n backend,provider,admin,consumer -c blue,green,yellow,magenta \"npm run dev --prefix ecolocate-backend\" \"npm run dev --prefix Facilityprovider/provider-web-app\" \"npm run dev --prefix admin-panel\" \"npm run dev --prefix ecolocate-consumer-app\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

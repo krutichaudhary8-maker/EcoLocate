@@ -1,0 +1,19 @@
+# Dependencies (in root and every subfolder)
+node_modules/
+**/node_modules/
+
+# Environment variables / secrets (in root and every subfolder)
+.env
+**/.env
+.env.local
+**/.env.local
+
+# Build outputs
+dist/
+**/dist/
+build/
+**/build/
+
+# Editor/OS
+.vscode/
+.DS_Store
