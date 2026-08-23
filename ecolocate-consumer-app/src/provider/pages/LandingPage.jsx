@@ -93,11 +93,11 @@ export default function LandingPage() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
-  to="/provider/register"
-  className="bg-copper hover:bg-copper-light text-canopy-dark font-semibold px-6 py-3 rounded-md transition-colors"
->
-  Register your facility
-</Link>
+              to="/provider/register"
+              className="bg-copper hover:bg-copper-light text-canopy-dark font-semibold px-6 py-3 rounded-md transition-colors"
+            >
+              Register your facility
+            </Link>
             <a
               href="#how-it-works"
               className="text-paper/80 hover:text-paper underline decoration-moss underline-offset-4"
@@ -154,11 +154,9 @@ export default function LandingPage() {
           Ready to be found by the people looking for you?
         </h2>
         <Link
-  to="/provider/register"
-  className="inline-block mt-8 bg-moss hover:bg-moss-light text-canopy-dark font-semibold px-7 py-3.5 rounded-md transition-colors"
->
-  Register your facility
-</Link>
+          to="/provider/register"
+          className="inline-block mt-8 bg-moss hover:bg-moss-light text-canopy-dark font-semibold px-7 py-3.5 rounded-md transition-colors"
+        >
           Register your facility
         </Link>
         <p className="text-ink/50 text-sm mt-4">
