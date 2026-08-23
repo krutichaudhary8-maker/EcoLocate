@@ -42,6 +42,18 @@ const [locationStatus, setLocationStatus] = useState('idle'); // idle | loading 
 
   const isLoggedIn = !!getToken();
 
+  // If an admin or provider is already logged in (token cached from a
+  // previous session) and lands on the consumer root, send them straight
+  // to their own dashboard instead of showing the consumer browse page.
+  useEffect(() => {
+    const cachedUser = getCachedUser();
+    if (cachedUser?.role === 'admin') {
+      window.location.href = '/admin';
+    } else if (cachedUser?.role === 'provider') {
+      window.location.href = '/provider';
+    }
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     fetchApprovedFacilities()
