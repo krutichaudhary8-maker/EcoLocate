@@ -1,8 +1,8 @@
 {
   "rewrites": [
-    { "source": "/admin", "destination": "/admin/" },
+    { "source": "/admin", "destination": "https://ecolocate-admin-pi.vercel.app/admin/" },
     { "source": "/admin/:path*", "destination": "https://ecolocate-admin-pi.vercel.app/admin/:path*" },
-    { "source": "/provider", "destination": "/provider/" },
+    { "source": "/provider", "destination": "https://ecolocate-provider.vercel.app/provider/" },
     { "source": "/provider/:path*", "destination": "https://ecolocate-provider.vercel.app/provider/:path*" }
   ]
 }
