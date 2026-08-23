@@ -27,8 +27,6 @@ export async function register(username, email, password, role) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, email, password, role }),
   });
-  ...
- }
   const data = await res.json();
   if (!res.ok) throw new Error(data.message || 'Could not sign up.');
   storeSession(data.token, data.user);
