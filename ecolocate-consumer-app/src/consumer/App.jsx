@@ -146,7 +146,25 @@ const [locationStatus, setLocationStatus] = useState('idle'); // idle | loading 
     );
   }
 
- 
+  if (view === 'signup') {
+    return (
+      <SignupPage
+        onSignedUp={(u) => {
+          if (u.role === 'admin') {
+            window.location.href = '/admin';
+            return;
+          }
+          if (u.role === 'provider') {
+            window.location.href = '/provider';
+            return;
+          }
+          setUser(u);
+          setView('browse');
+        }}
+        onSwitchToLogin={() => setView('login')}
+      />
+    );
+  }
 
   if (view === 'profile') {
     return (
