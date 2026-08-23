@@ -5,6 +5,7 @@ export default function SignupPage({ onSignedUp, onSwitchToLogin }) {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('consumer');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -13,7 +14,7 @@ export default function SignupPage({ onSignedUp, onSwitchToLogin }) {
     setError('');
     setLoading(true);
     try {
-      const user = await register(username, email, password);
+      const user = await register(username, email, password, role);
       onSignedUp(user);
     } catch (err) {
       setError(err.message);
@@ -29,6 +30,12 @@ export default function SignupPage({ onSignedUp, onSwitchToLogin }) {
         <p className="auth-card__sub">Sign up to earn eco points for recycling.</p>
 
         {error && <div className="auth-card__error">{error}</div>}
+
+        <label htmlFor="signup-role">I am a</label>
+        <select id="signup-role" value={role} onChange={(e) => setRole(e.target.value)}>
+          <option value="consumer">Consumer — recycling my own devices</option>
+          <option value="provider">Facility Provider — I run a drop-off point</option>
+        </select>
 
         <label htmlFor="signup-username">Username</label>
         <input

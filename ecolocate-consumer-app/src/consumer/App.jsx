@@ -123,10 +123,18 @@ const [locationStatus, setLocationStatus] = useState('idle'); // idle | loading 
     setView('browse');
   }
 
-  if (view === 'login') {
+    if (view === 'login') {
     return (
       <LoginPage
         onLoggedIn={(u) => {
+          if (u.role === 'admin') {
+            window.location.href = '/admin';
+            return;
+          }
+          if (u.role === 'provider') {
+            window.location.href = '/provider';
+            return;
+          }
           setUser(u);
           setView('browse');
         }}
@@ -135,10 +143,18 @@ const [locationStatus, setLocationStatus] = useState('idle'); // idle | loading 
     );
   }
 
-  if (view === 'signup') {
+   if (view === 'signup') {
     return (
       <SignupPage
         onSignedUp={(u) => {
+          if (u.role === 'admin') {
+            window.location.href = '/admin';
+            return;
+          }
+          if (u.role === 'provider') {
+            window.location.href = '/provider';
+            return;
+          }
           setUser(u);
           setView('browse');
         }}

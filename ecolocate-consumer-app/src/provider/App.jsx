@@ -2,6 +2,14 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import LandingPage from './pages/LandingPage.jsx';
 import AddFacilityPage from './pages/AddFacilityPage.jsx';
 
+const TOKEN_KEY = 'ecolocate_user_token';
+const USER_KEY = 'ecolocate_user_cache';
+
+function getCachedUser() {
+  const raw = localStorage.getItem(USER_KEY);
+  return raw ? JSON.parse(raw) : null;
+}
+
 function NavBar() {
   const location = useLocation();
   const isAdd = location.pathname === '/provider/register';
@@ -37,6 +45,26 @@ function NavBar() {
 }
 
 export default function App() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  const user = getCachedUser();
+
+  if (!token || !user || user.role !== 'provider') {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-paper text-ink font-body antialiased px-6 text-center gap-4">
+        <p className="text-lg font-display font-semibold">Provider access required</p>
+        <p className="text-ink/70 max-w-sm">
+          Log in with a provider account to register or manage facilities.
+        </p>
+        
+          href="/"
+          className="px-4 py-2 rounded-md bg-moss text-white font-medium hover:bg-moss-dark transition-colors"
+        >
+          Go to login
+        </a>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-paper text-ink font-body antialiased">
       <NavBar />

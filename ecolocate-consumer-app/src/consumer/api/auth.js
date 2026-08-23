@@ -21,12 +21,14 @@ export function logout() {
   localStorage.removeItem(USER_KEY);
 }
 
-export async function register(username, email, password) {
+export async function register(username, email, password, role) {
   const res = await fetch(`${API_BASE}/users/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, email, password }),
+    body: JSON.stringify({ username, email, password, role }),
   });
+  ...
+ }
   const data = await res.json();
   if (!res.ok) throw new Error(data.message || 'Could not sign up.');
   storeSession(data.token, data.user);

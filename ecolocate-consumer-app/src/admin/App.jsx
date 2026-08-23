@@ -1,29 +1,47 @@
-import { useEffect, useState, useCallback } from 'react';
-import Login from './pages/Login.jsx';
+import { useState } from 'react';
 import FacilitiesSection from './pages/FacilitiesSection.jsx';
 import RecyclingRequestsSection from './pages/RecyclingRequestsSection.jsx';
-import { getToken, clearToken, setUnauthorizedHandler } from './api/client.js';
+import { getToken, clearToken } from './api/client.js';
 
 const SECTIONS = [
   { key: 'facilities', label: 'Facility Requests' },
   { key: 'recycling', label: 'Recycling Requests' },
 ];
 
+const USER_KEY = 'ecolocate_user_cache';
+
+function getCachedUser() {
+  const raw = localStorage.getItem(USER_KEY);
+  return raw ? JSON.parse(raw) : null;
+}
+
 export default function App() {
-  const [authed, setAuthed] = useState(Boolean(getToken()));
   const [section, setSection] = useState('facilities');
+  const token = getToken();
+  const user = getCachedUser();
 
-  const logout = useCallback(() => {
+  // Not logged in at all, or logged in but not an admin.
+  if (!token || !user || user.role !== 'admin') {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-paper text-ink font-body antialiased px-6 text-center gap-4">
+        <p className="text-lg font-display font-semibold">Admin access required</p>
+        <p className="text-ink/70 max-w-sm">
+          Log in with an admin account to access this page.
+        </p>
+        
+          href="/"
+          className="px-4 py-2 rounded-md bg-moss text-white font-medium hover:bg-moss-dark transition-colors"
+        >
+          Go to login
+        </a>
+      </div>
+    );
+  }
+
+  function logout() {
     clearToken();
-    setAuthed(false);
-  }, []);
-
-  useEffect(() => {
-    setUnauthorizedHandler(() => setAuthed(false));
-  }, []);
-
-  if (!authed) {
-    return <Login onLoggedIn={() => setAuthed(true)} />;
+    localStorage.removeItem(USER_KEY);
+    window.location.href = '/';
   }
 
   return (

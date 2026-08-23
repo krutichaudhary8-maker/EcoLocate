@@ -6,7 +6,7 @@ if (!API_URL) {
   );
 }
 
-const TOKEN_KEY = 'ecolocate_admin_token';
+const TOKEN_KEY = 'ecolocate_user_token'; // shared with consumer app
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -49,14 +49,10 @@ export async function apiRequest(path, options = {}) {
   try {
     data = await res.json();
   } catch {
-    // some responses have no body
     parseError = true;
   }
 
   if (res.ok && parseError) {
-    // A 200 with unparsable content usually means the request didn't
-    // actually reach the backend (e.g. VITE_API_URL missing/wrong, so it
-    // hit the dev server itself and got back its index.html).
     throw new Error(
       'Got an unexpected response from the server. Check that VITE_API_URL in .env points at the backend.'
     );
