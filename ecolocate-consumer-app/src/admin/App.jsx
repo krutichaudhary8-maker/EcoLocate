@@ -27,9 +27,9 @@ export default function App() {
         <p className="text-ink/70 max-w-sm">
           Log in with an admin account to access this page.
         </p>
-        
+
          <a
-          href="/"
+          href="/?view=login"
           className="px-4 py-2 rounded-md bg-moss text-white font-medium hover:bg-moss-dark transition-colors"
         >
           Go to login

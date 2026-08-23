@@ -32,7 +32,10 @@ export default function App() {
 const [locationStatus, setLocationStatus] = useState('idle'); // idle | loading | error
 
   // view: 'browse' | 'login' | 'signup' | 'profile'
-  const [view, setView] = useState('browse');
+  const [view, setView] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('view') === 'login' ? 'login' : 'browse';
+  });
   const [user, setUser] = useState(getCachedUser());
   const [recycleTarget, setRecycleTarget] = useState(null); // facility being recycled
   const [confirmation, setConfirmation] = useState(null);
@@ -143,25 +146,7 @@ const [locationStatus, setLocationStatus] = useState('idle'); // idle | loading 
     );
   }
 
-   if (view === 'signup') {
-    return (
-      <SignupPage
-        onSignedUp={(u) => {
-          if (u.role === 'admin') {
-            window.location.href = '/admin';
-            return;
-          }
-          if (u.role === 'provider') {
-            window.location.href = '/provider';
-            return;
-          }
-          setUser(u);
-          setView('browse');
-        }}
-        onSwitchToLogin={() => setView('login')}
-      />
-    );
-  }
+ 
 
   if (view === 'profile') {
     return (
