@@ -1,3 +1,15 @@
+:root {
+  --ink: #141613;
+  --paper: #F1EEE3;
+  --white: #FFFFFF;
+  --amber: #B9713D;
+  --moss: #4A7C59;
+  --moss-dark: #345B41;
+  --hairline: #E2DDD0;
+  --font-display: '"Space Grotesk"', sans-serif;
+  --font-body: '"Inter"', sans-serif;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
