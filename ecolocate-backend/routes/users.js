@@ -9,10 +9,13 @@ const router = Router();
 // POST /api/users/register
 router.post('/register', async (req, res) => {
   try {
-    const { username, email, password } = req.body;
+    const { username, email, password, role } = req.body;
     if (!username || !email || !password) {
       return res.status(400).json({ message: 'Username, email, and password are required.' });
     }
+
+    const allowedRoles = ['consumer', 'provider'];
+    const finalRole = allowedRoles.includes(role) ? role : 'consumer';
 
     const existing = await User.findOne({ $or: [{ email }, { username }] });
     if (existing) {
@@ -20,10 +23,10 @@ router.post('/register', async (req, res) => {
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const user = await User.create({ username, email, password: passwordHash });
+    const user = await User.create({ username, email, password: passwordHash, role: finalRole });
 
     const token = jwt.sign(
-      { id: user._id, role: 'user' },
+      { id: user._id, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '30d' }
     );
@@ -34,6 +37,7 @@ router.post('/register', async (req, res) => {
         id: user._id,
         username: user.username,
         email: user.email,
+        role: user.role,
         ecoPoints: user.ecoPoints,
         devicesRecycled: user.devicesRecycled,
       },
@@ -59,7 +63,7 @@ router.post('/login', async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: user._id, role: 'user' },
+      { id: user._id, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '30d' }
     );
@@ -70,6 +74,7 @@ router.post('/login', async (req, res) => {
         id: user._id,
         username: user.username,
         email: user.email,
+        role: user.role,
         ecoPoints: user.ecoPoints,
         devicesRecycled: user.devicesRecycled,
       },

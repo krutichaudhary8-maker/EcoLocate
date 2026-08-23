@@ -4,7 +4,6 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import facilitiesRouter from './routes/facilities.js';
-import authRouter from './routes/auth.js';
 import usersRouter from './routes/users.js';
 import recyclingRequestsRouter from './routes/recyclingRequests.js';
 import assistantRouter from './routes/assistant.js';
@@ -33,7 +32,6 @@ app.get('/', (req, res) => {
   res.json({ status: 'EcoLocate backend is running.' });
 });
 
-app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);
 app.use('/api/facilities', facilitiesRouter);
 app.use('/api/recycling-requests', recyclingRequestsRouter);
@@ -47,9 +45,6 @@ mongoose
       console.log(`Server running on http://localhost:${PORT}`);
     });
 
-    // Doesn't block server startup - if GEMINI_API_KEY is missing or the
-    // API call fails, the server still runs; only /api/assistant/ask will
-    // error until it's fixed.
     initKnowledgeBase().catch((err) => {
       console.error('Could not initialize AI assistant knowledge base:', err.message);
     });
