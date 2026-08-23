@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import FacilitiesSection from './pages/FacilitiesSection.jsx';
 import RecyclingRequestsSection from './pages/RecyclingRequestsSection.jsx';
 import { getToken, clearToken } from './api/client.js';
@@ -20,7 +20,6 @@ export default function App() {
   const token = getToken();
   const user = getCachedUser();
 
-  // Not logged in at all, or logged in but not an admin.
   if (!token || !user || user.role !== 'admin') {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-paper text-ink font-body antialiased px-6 text-center gap-4">
@@ -29,6 +28,7 @@ export default function App() {
           Log in with an admin account to access this page.
         </p>
         
+         <a
           href="/"
           className="px-4 py-2 rounded-md bg-moss text-white font-medium hover:bg-moss-dark transition-colors"
         >

@@ -56,7 +56,8 @@ export default function App() {
           Log in with a provider account to register or manage facilities.
         </p>
         
-          href="/"
+        <a
+                  href="/"
           className="px-4 py-2 rounded-md bg-moss text-white font-medium hover:bg-moss-dark transition-colors"
         >
           Go to login
