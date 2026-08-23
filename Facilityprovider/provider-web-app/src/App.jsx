@@ -17,7 +17,7 @@ function NavBar() {
           </span>
         </Link>
         <nav className="flex items-center gap-6 text-sm">
-          <a href="/#how-it-works" className="hidden sm:inline hover:text-copper-light transition-colors">
+          <a href="/provider/#how-it-works" className="hidden sm:inline hover:text-copper-light transition-colors">
             How it works
           </a>
           <Link
