@@ -5,7 +5,7 @@ import LoginPage from './components/LoginPage.jsx';
 import SignupPage from './components/SignupPage.jsx';
 import ProfilePage from './components/ProfilePage.jsx';
 import SubmitDeviceModal from './components/SubmitDeviceModal.jsx';
-import { fetchApprovedFacilities } from './api.js';
+import { fetchApprovedFacilities } from './api/api.js';
 import { getToken, getCachedUser, logout } from './api/auth.js';
 import AskAssistantPage from './components/AskAssistantPage.jsx';
 import './App.css';

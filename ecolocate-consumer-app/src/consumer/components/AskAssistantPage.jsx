@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { askAssistant } from '../api.js';
+import { askAssistant } from '../api/api.js';
 
 const INITIAL_MESSAGE = {
   role: 'assistant',

@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 2px solid #B9713D;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .trace-divider {
+    height: 2px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      #B9713D 0px,
+      #B9713D 10px,
+      transparent 10px,
+      transparent 18px
+    );
+  }
+}
+
+/* MapLibre control theming to match the app */
+.maplibregl-popup-content {
+  font-family: 'Inter', sans-serif;
+  border-radius: 8px;
+}
+.maplibregl-ctrl-top-right {
+  top: 8px;
+  right: 8px;
+}
