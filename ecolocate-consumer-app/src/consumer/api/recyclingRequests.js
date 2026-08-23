@@ -1,6 +1,6 @@
 import { getToken } from './auth.js';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 function authHeaders() {
   return {
@@ -10,7 +10,7 @@ function authHeaders() {
 }
 
 export async function submitRecyclingRequest(payload) {
-  const res = await fetch(`${API_BASE}/recycling-requests`, {
+  const res = await fetch(`${API_BASE}/api/recycling-requests`, {
     method: 'POST',
     headers: authHeaders(),
     body: JSON.stringify(payload),
@@ -21,7 +21,7 @@ export async function submitRecyclingRequest(payload) {
 }
 
 export async function fetchMyRecyclingRequests() {
-  const res = await fetch(`${API_BASE}/recycling-requests/mine`, {
+  const res = await fetch(`${API_BASE}/api/recycling-requests/mine`, {
     headers: authHeaders(),
   });
   const data = await res.json();
