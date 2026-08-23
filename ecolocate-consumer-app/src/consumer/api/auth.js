@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const TOKEN_KEY = 'ecolocate_user_token';
 const USER_KEY = 'ecolocate_user_cache';
 
@@ -22,7 +22,7 @@ export function logout() {
 }
 
 export async function register(username, email, password, role) {
-  const res = await fetch(`${API_BASE}/users/register`, {
+  const res = await fetch(`${API_BASE}/api/users/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username, email, password, role }),
@@ -34,7 +34,7 @@ export async function register(username, email, password, role) {
 }
 
 export async function login(email, password) {
-  const res = await fetch(`${API_BASE}/users/login`, {
+  const res = await fetch(`${API_BASE}/api/users/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
@@ -46,7 +46,7 @@ export async function login(email, password) {
 }
 
 export async function fetchMyProfile() {
-  const res = await fetch(`${API_BASE}/users/me`, {
+  const res = await fetch(`${API_BASE}/api/users/me`, {
     headers: { Authorization: `Bearer ${getToken()}` },
   });
   const data = await res.json();
